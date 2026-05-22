@@ -1,128 +1,128 @@
 @echo off
 chcp 936 >nul
 title Fucker HFLibrary - By Zxi2233 ^& Harry20120330
-echo ²ÙÄãÂèµÄ»ª¸½ÔÄÀÀÊÒ
+echo æ“ä½ å¦ˆçš„åŽé™„é˜…è§ˆå®¤
 echo.
 
 :: ---------------------------
-:: ÌáÉý¹ÜÀíÔ±È¨ÏÞ
+:: æå‡ç®¡ç†å‘˜æƒé™
 :: ---------------------------
 net session >nul 2>&1
 if %errorlevel% neq 0 (
-    echo ÕýÔÚÇëÇó¹ÜÀíÔ±È¨ÏÞ...
+    echo æ­£åœ¨è¯·æ±‚ç®¡ç†å‘˜æƒé™...
     powershell start -verb runas '%0'
     exit /b
 )
-echo [OK] ÒÑ»ñµÃ¹ÜÀíÔ±È¨ÏÞ
+echo [OK] å·²èŽ·å¾—ç®¡ç†å‘˜æƒé™
 echo.
 
 :: ---------------------------
-:: ´´½¨adminÕË»§
+:: åˆ›å»ºadminè´¦æˆ·
 :: ---------------------------
-echo ========== ´´½¨adminÕË»§ ==========
-echo [1/3] ¼ì²éadminÕË»§ÊÇ·ñ´æÔÚ...
+echo ========== åˆ›å»ºadminè´¦æˆ· ==========
+echo [1/3] æ£€æŸ¥adminè´¦æˆ·æ˜¯å¦å­˜åœ¨...
 net user admin >nul 2>&1
 if %errorlevel% equ 0 (
-    echo [OK] ÖØÖÃadminÕË»§ÃÜÂë
+    echo [OK] é‡ç½®adminè´¦æˆ·å¯†ç 
     net user admin 123456
 ) else (
-    echo ´´½¨adminÕË»§
+    echo åˆ›å»ºadminè´¦æˆ·
     net user admin 123456 /add
 )
-echo [2/3] ½«adminÌí¼ÓÎª¹ÜÀíÔ±...
+echo [2/3] å°†adminæ·»åŠ ä¸ºç®¡ç†å‘˜...
 net localgroup administrators admin /add
-echo [3/3] ÉèÖÃadminÕË»§ÓÀ²»¹ýÆÚ...
+echo [3/3] è®¾ç½®adminè´¦æˆ·æ°¸ä¸è¿‡æœŸ...
 wmic UserAccount where "Name='admin'" set PasswordExpires=false
 echo.
 
 :: ---------------------------
-:: ÉèÖÃ×Ô¶¯µÇÂ¼
+:: è®¾ç½®è‡ªåŠ¨ç™»å½•
 :: ---------------------------
-echo ========== ÉèÖÃadminÕËºÅ×Ô¶¯µÇÂ¼ ==========
-echo ÅäÖÃWindows×Ô¶¯µÇÂ¼ÎªadminÕË»§...
+echo ========== è®¾ç½®adminè´¦å·è‡ªåŠ¨ç™»å½• ==========
+echo é…ç½®Windowsè‡ªåŠ¨ç™»å½•ä¸ºadminè´¦æˆ·...
 reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon" /v "AutoAdminLogon" /t REG_SZ /d "1" /f
 reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon" /v "DefaultUserName" /t REG_SZ /d "admin" /f
 reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon" /v "DefaultPassword" /t REG_SZ /d "123456" /f
 reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon" /v "AutoLogonCount" /t REG_DWORD /d "1" /f
-echo [OK] ×Ô¶¯µÇÂ¼ÒÑÆôÓÃ£¬ÏÂ´ÎÖØÆô½«×Ô¶¯ÒÔadminÕË»§µÇÂ¼
+echo [OK] è‡ªåŠ¨ç™»å½•å·²å¯ç”¨ï¼Œä¸‹æ¬¡é‡å¯å°†è‡ªåŠ¨ä»¥adminè´¦æˆ·ç™»å½•
 echo.
 
 :: ---------------------------
-:: ¶¨ÒåÂ·¾¶
+:: å®šä¹‰è·¯å¾„
 :: ---------------------------
 set SCRIPT_PATH=%~f0
 set RUNONCE_KEY=HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce
 set WORKDIR=%TEMP%\ERoomCleaner
 if not exist "%WORKDIR%" mkdir "%WORKDIR%"
-echo [OK] ¹¤×÷Ä¿Â¼: %WORKDIR%
+echo [OK] å·¥ä½œç›®å½•: %WORKDIR%
 echo.
 
 :: ---------------------------
-:: µÚÒ»´ÎÇåÀí
+:: ç¬¬ä¸€æ¬¡æ¸…ç†
 :: ---------------------------
 echo ========== First Clean ==========
 echo.
 
-echo [1/6] ÇåÀí¼üÅÌÓ³Éä×¢²á±í...
-echo Ö´ÐÐÃüÁî: reg delete "HKLM\SYSTEM\CurrentControlSet\Control\Keyboard Layout" /v "Scancode Map" /f
+echo [1/6] æ¸…ç†é”®ç›˜æ˜ å°„æ³¨å†Œè¡¨...
+echo æ‰§è¡Œå‘½ä»¤: reg delete "HKLM\SYSTEM\CurrentControlSet\Control\Keyboard Layout" /v "Scancode Map" /f
 reg delete "HKLM\SYSTEM\CurrentControlSet\Control\Keyboard Layout" /v "Scancode Map" /f
 echo.
 
-echo [2/6] ÇåÀí RG-CloudManagerRemote ÅäÖÃ...
-echo Ö´ÐÐÃüÁî: del /f /q "C:\Program Files (x86)\RG-CloudManagerRemote\Launcher.ini"
+echo [2/6] æ¸…ç† RG-CloudManagerRemote é…ç½®...
+echo æ‰§è¡Œå‘½ä»¤: del /f /q "C:\Program Files (x86)\RG-CloudManagerRemote\Launcher.ini"
 del /f /q "C:\Program Files (x86)\RG-CloudManagerRemote\Launcher.ini" 2>nul
 echo.
 
-echo [3/6] É¾³ý ReadingRoomClient...
+echo [3/6] åˆ é™¤ ReadingRoomClient...
 if exist "C:\ReadingRoomClient\" (
-    echo Ö´ÐÐÃüÁî: takeown /f "C:\ReadingRoomClient" /r /d y
+    echo æ‰§è¡Œå‘½ä»¤: takeown /f "C:\ReadingRoomClient" /r /d y
     takeown /f "C:\ReadingRoomClient" /r /d y
-    echo Ö´ÐÐÃüÁî: icacls "C:\ReadingRoomClient" /grant administrators:F /t
+    echo æ‰§è¡Œå‘½ä»¤: icacls "C:\ReadingRoomClient" /grant administrators:F /t
     icacls "C:\ReadingRoomClient" /grant administrators:F /t
-    echo Ö´ÐÐÃüÁî: rd /s /q "C:\ReadingRoomClient"
+    echo æ‰§è¡Œå‘½ä»¤: rd /s /q "C:\ReadingRoomClient"
     rd /s /q "C:\ReadingRoomClient"
 ) else (
-    echo [SKIP] C:\ReadingRoomClient ²»´æÔÚ
+    echo [SKIP] C:\ReadingRoomClient ä¸å­˜åœ¨
 )
 echo.
 
-echo [4/6] É¾³ý RCC-Guest-Tool ºÍ RG-APPL...
+echo [4/6] åˆ é™¤ RCC-Guest-Tool å’Œ RG-APPL...
 for %%i in ("C:\Program Files (x86)\RCC-Guest-Tool" "C:\Program Files (x86)\RG-APPL") do (
     if exist "%%i" (
-        echo ´¦ÀíÄ¿Â¼: %%i
-        echo Ö´ÐÐÃüÁî: takeown /f "%%i" /r /d y
+        echo å¤„ç†ç›®å½•: %%i
+        echo æ‰§è¡Œå‘½ä»¤: takeown /f "%%i" /r /d y
         takeown /f "%%i" /r /d y 2>nul
-        echo Ö´ÐÐÃüÁî: icacls "%%i" /grant administrators:F /t
+        echo æ‰§è¡Œå‘½ä»¤: icacls "%%i" /grant administrators:F /t
         icacls "%%i" /grant administrators:F /t 2>nul
-        echo Ö´ÐÐÃüÁî: rd /s /q "%%i"
+        echo æ‰§è¡Œå‘½ä»¤: rd /s /q "%%i"
         rd /s /q "%%i" 2>nul
     ) else (
-        echo [SKIP] %%i ²»´æÔÚ
+        echo [SKIP] %%i ä¸å­˜åœ¨
     )
 )
 echo.
 
-echo [5/6] Í£Ö¹ RJService ·þÎñ...
-echo Ö´ÐÐÃüÁî: sc stop RJService
+echo [5/6] åœæ­¢ RJService æœåŠ¡...
+echo æ‰§è¡Œå‘½ä»¤: sc stop RJService
 sc stop RJService 2>nul
-echo Ö´ÐÐÃüÁî: sc config RJService start= disabled
+echo æ‰§è¡Œå‘½ä»¤: sc config RJService start= disabled
 sc config RJService start= disabled
 echo.
 
-echo [6/6] ÇåÀí RCDAgentService ·þÎñ¼°×¢²á±í...
-echo Ö´ÐÐÃüÁî: sc stop RCDAgentService
+echo [6/6] æ¸…ç† RCDAgentService æœåŠ¡åŠæ³¨å†Œè¡¨...
+echo æ‰§è¡Œå‘½ä»¤: sc stop RCDAgentService
 sc stop RCDAgentService 2>nul
-echo Ö´ÐÐÃüÁî: sc config RCDAgentService start= disabled
+echo æ‰§è¡Œå‘½ä»¤: sc config RCDAgentService start= disabled
 sc config RCDAgentService start= disabled 2>nul
-echo Ö´ÐÐÃüÁî: reg delete "HKLM\SYSTEM\ControlSet001\Services\RCDAgentService" /f
+echo æ‰§è¡Œå‘½ä»¤: reg delete "HKLM\SYSTEM\ControlSet001\Services\RCDAgentService" /f
 reg delete "HKLM\SYSTEM\ControlSet001\Services\RCDAgentService" /f 2>nul
-echo [OK] RCDAgentService ÒÑÍ£Ö¹¡¢½ûÓÃ²¢É¾³ý×¢²á±íÏî
+echo [OK] RCDAgentService å·²åœæ­¢ã€ç¦ç”¨å¹¶åˆ é™¤æ³¨å†Œè¡¨é¡¹
 echo.
 
 :: ---------------------------
-:: ´´½¨¶þ´ÎÇåÀí½Å±¾
+:: åˆ›å»ºäºŒæ¬¡æ¸…ç†è„šæœ¬
 :: ---------------------------
-echo ========== ´´½¨¶þ´ÎÇåÀí½Å±¾ ==========
+echo ========== åˆ›å»ºäºŒæ¬¡æ¸…ç†è„šæœ¬ ==========
 set RETRY_SCRIPT=%WORKDIR%\Cleaner_Retry.bat
 (
 echo @echo off
@@ -130,70 +130,70 @@ echo chcp 936 ^>nul
 title Fucker HFLibrary - By Zxi2233 ^& Harry20120330
 echo echo ========== Again Clean ==========
 echo echo.
-echo echo :: È·±£adminÕË»§´æÔÚ
+echo echo :: ç¡®ä¿adminè´¦æˆ·å­˜åœ¨
 echo net user admin 123456 ^>nul 2^>^&1
 echo if %%errorlevel%% neq 0 ^(
 echo     net user admin 123456 /add
 echo     net localgroup administrators admin /add
 echo ^)
 echo echo.
-echo echo :: ÔÙ´ÎÍ£Ö¹²¢½ûÓÃ RJService ·þÎñ
-echo echo [1/4] Í£Ö¹²¢½ûÓÃ RJService ·þÎñ...
-echo echo Ö´ÐÐÃüÁî: sc stop RJService
+echo echo :: å†æ¬¡åœæ­¢å¹¶ç¦ç”¨ RJService æœåŠ¡
+echo echo [1/4] åœæ­¢å¹¶ç¦ç”¨ RJService æœåŠ¡...
+echo echo æ‰§è¡Œå‘½ä»¤: sc stop RJService
 echo sc stop RJService 2^>nul
-echo echo Ö´ÐÐÃüÁî: sc config RJService start= disabled
+echo echo æ‰§è¡Œå‘½ä»¤: sc config RJService start= disabled
 echo sc config RJService start= disabled
 echo echo.
-echo echo [2/4] É¾³ý²ÐÁôÎÄ¼þ¼Ð...
+echo echo [2/4] åˆ é™¤æ®‹ç•™æ–‡ä»¶å¤¹...
 for %%i in ("C:\ReadingRoomClient" "C:\Program Files (x86)\RG-CloudManagerRemote" "C:\Program Files (x86)\RCC-Guest-Tool" "C:\Program Files (x86)\RG-APPL") do (
     echo if exist "%%i" (
-    echo     echo É¾³ý: %%i
-    echo     echo Ö´ÐÐÃüÁî: rd /s /q "%%i"
+    echo     echo åˆ é™¤: %%i
+    echo     echo æ‰§è¡Œå‘½ä»¤: rd /s /q "%%i"
     echo     rd /s /q "%%i"
     echo ^) else (
-    echo     echo [SKIP] %%i ²»´æÔÚ
+    echo     echo [SKIP] %%i ä¸å­˜åœ¨
     echo ^)
 )
 echo echo.
-echo echo [3/4] Ç¿ÖÆ½áÊø²ÐÁô½ø³Ì...
-echo echo Ö´ÐÐÃüÁî: taskkill /f /im RJService.exe
+echo echo [3/4] å¼ºåˆ¶ç»“æŸæ®‹ç•™è¿›ç¨‹...
+echo echo æ‰§è¡Œå‘½ä»¤: taskkill /f /im RJService.exe
 echo taskkill /f /im RJService.exe 2^>nul
-echo if errorlevel 1 echo [INFO] RJService.exe ½ø³Ì²»´æÔÚ»òÒÑÍ£Ö¹
+echo if errorlevel 1 echo [INFO] RJService.exe è¿›ç¨‹ä¸å­˜åœ¨æˆ–å·²åœæ­¢
 echo echo.
-echo echo [4/4] ÔÙ´ÎÇåÀí RCDAgentService ×¢²á±íÏî...
-echo echo Ö´ÐÐÃüÁî: reg delete "HKLM\SYSTEM\ControlSet001\Services\RCDAgentService" /f
+echo echo [4/4] å†æ¬¡æ¸…ç† RCDAgentService æ³¨å†Œè¡¨é¡¹...
+echo echo æ‰§è¡Œå‘½ä»¤: reg delete "HKLM\SYSTEM\ControlSet001\Services\RCDAgentService" /f
 echo reg delete "HKLM\SYSTEM\ControlSet001\Services\RCDAgentService" /f 2^>nul
-echo echo [OK] RCDAgentService ×¢²á±íÏîÒÑÉ¾³ý
+echo echo [OK] RCDAgentService æ³¨å†Œè¡¨é¡¹å·²åˆ é™¤
 echo echo.
 echo echo ========== Success ==========
-echo echo RJService ¼° RCDAgentService ·þÎñÒÑ±»½ûÓÃ
-echo echo adminÕË»§ÃÜÂë£º123456
+echo echo RJService åŠ RCDAgentService æœåŠ¡å·²è¢«ç¦ç”¨
+echo echo adminè´¦æˆ·å¯†ç ï¼š123456
 echo timeout /t 3 /nobreak ^>nul
 echo del /f /q "%RETRY_SCRIPT%" 2^>nul
 ) > "%RETRY_SCRIPT%"
-echo [OK] ¶þ´ÎÇåÀí½Å±¾ÒÑ´´½¨: %RETRY_SCRIPT%
+echo [OK] äºŒæ¬¡æ¸…ç†è„šæœ¬å·²åˆ›å»º: %RETRY_SCRIPT%
 echo.
 
 :: ---------------------------
-:: ×¢²á RunOnce
+:: æ³¨å†Œ RunOnce
 :: ---------------------------
-echo ========== ×¢²á¿ª»úÆô¶¯Ïî ==========
-echo Ö´ÐÐÃüÁî: reg add "%RUNONCE_KEY%" /v "CleanRemaining" /t REG_SZ /d "\"%RETRY_SCRIPT%\""
+echo ========== æ³¨å†Œå¼€æœºå¯åŠ¨é¡¹ ==========
+echo æ‰§è¡Œå‘½ä»¤: reg add "%RUNONCE_KEY%" /v "CleanRemaining" /t REG_SZ /d "\"%RETRY_SCRIPT%\""
 reg add "%RUNONCE_KEY%" /v "CleanRemaining" /t REG_SZ /d "\"%RETRY_SCRIPT%\"" /f
 echo.
 
 :: ---------------------------
-:: ×Ô¶¯ÖØÆô
+:: è‡ªåŠ¨é‡å¯
 :: ---------------------------
 echo ========== Success ==========
-echo admin ÃÜÂë£º123456
-echo RJService ¼° RCDAgentService ·þÎñÒÑ±»½ûÓÃ
-echo É¾³ýÔÄÀÀÊÒµÇÂ¼³ÌÐòÏà¹ØÎÄ¼þ
+echo admin å¯†ç ï¼š123456
+echo RJService åŠ RCDAgentService æœåŠ¡å·²è¢«ç¦ç”¨
+echo åˆ é™¤é˜…è§ˆå®¤ç™»å½•ç¨‹åºç›¸å…³æ–‡ä»¶
 echo.
-echo ÂèÂèÔÙÒ²²»ÅÂÎÒ±»¹ÜÀíÔ±Ô¶³Ì¹Ø»úÀ²£¡
-echo ÏîÄ¿µØÖ·£ºhttps://github.com/Harry20120330/HFKiller
+echo å¦ˆå¦ˆå†ä¹Ÿä¸æ€•æˆ‘è¢«ç®¡ç†å‘˜è¿œç¨‹å…³æœºå•¦ï¼
+echo é¡¹ç›®åœ°å€ï¼šhttps://github.com/Harry20120330/HFKiller
 echo.
-echo 5Ãëºó×Ô¶¯ÖØÆô...
+echo 5ç§’åŽè‡ªåŠ¨é‡å¯...
 timeout /t 5 /nobreak
-echo Ö´ÐÐÃüÁî: shutdown /g /f /t 0
+echo æ‰§è¡Œå‘½ä»¤: shutdown /g /f /t 0
 shutdown /g /f /t 0
