@@ -1,6 +1,6 @@
 @echo off
 chcp 936 >nul
-title Fucker HFLibrary - By Zxi2233 ^& Harry20120330
+title HFKiller - By Zxi2233 ^& Harry20120330
 echo 操你妈的华附阅览室
 echo.
 
