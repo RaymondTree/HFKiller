@@ -188,12 +188,12 @@ echo.
 echo ========== Success ==========
 echo admin 密码：123456
 echo RJService 及 RCDAgentService 服务已被禁用
-echo 删除阅览室登录程序相关文件
+echo 重启后将自动进行第二次清理OwO
 echo.
 echo 妈妈再也不怕我被管理员远程关机啦！
 echo 项目地址：https://github.com/Harry20120330/HFKiller
 echo.
-echo 5秒后自动重启...
-timeout /t 5 /nobreak
+echo 3秒后自动重启...
+timeout /t 3 /nobreak
 echo 执行命令: shutdown /g /f /t 0
 shutdown /g /f /t 0
