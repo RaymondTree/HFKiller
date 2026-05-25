@@ -1,7 +1,7 @@
 # HFKiller
 
 ## Introduction
-This is a violent cleanup script for the electronic reading room management system of Huahua (South China Normal University Secondary School).  
+This is a violent cleanup script for the electronic reading room management system of Huafu (South China Normal University Secondary School).  
 It completely removes the reading room client, remote management software, keyboard locks, and various back-office services to keep your computer free.
 
 ## How to use
