@@ -1,6 +1,8 @@
 @echo off
-windres resource.rc -o resource.o
-if %errorlevel% neq 0 exit /b %errorlevel%
-g++ -static -o x64/main.exe main.cpp resource.o -lntdll
-if %errorlevel% neq 0 exit /b %errorlevel%
+echo [*] Compiling Exploit.cs + KillLogic.cs ...
+C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /optimize /unsafe /target:exe /platform:x64 /out:x64\main.exe Exploit.cs KillLogic.cs
+if %errorlevel% neq 0 (
+    echo [-] Compilation failed
+    exit /b %errorlevel%
+)
 echo [OK] Build success: x64/main.exe
