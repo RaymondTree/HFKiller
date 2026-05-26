@@ -102,9 +102,42 @@ static class KillLogic
         Log("admin 密码：123456");
         Log("重启后将自动进行第二次清理OwO"); Log("");
         Log("Github关注Zxi2233谢谢喵！");
-        Log("3秒后自动重启...");
-        Thread.Sleep(3000);
+
+        if (!CountdownReboot(10))
+            return;
+    }
+
+    static bool CountdownReboot(int seconds)
+    {
+        bool cancelled = false;
+        Console.CancelKeyPress += (sender, e) =>
+        {
+            e.Cancel = true;
+            cancelled = true;
+        };
+
+        Console.WriteLine();
+        int barWidth = 50;
+        for (int i = seconds; i >= 0; i--)
+        {
+            if (cancelled)
+            {
+                Console.WriteLine("\n");
+                Log("已取消！按任意键退出...");
+                Console.ReadKey(true);
+                return false;
+            }
+
+            int filled = (seconds - i) * barWidth / seconds;
+            int pct = (seconds - i) * 100 / seconds;
+            string bar = new string('█', filled) + new string('░', barWidth - filled);
+            Console.Write("\r  [{0}] {1,3}%  {2,2}s  Ctrl+C to cancel  ", bar, pct, i);
+            Thread.Sleep(1000);
+        }
+
+        Console.WriteLine("\n");
         RunCmd("shutdown", "/g /f /t 0");
+        return true;
     }
 
     public static void RetryClean()
