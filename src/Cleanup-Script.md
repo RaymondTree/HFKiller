@@ -1,50 +1,25 @@
-# Cleanup Script (`kill.bat`)
+# Cleanup Logic (`KillLogic.cs`)
 
-The program embeds and runs `kill.bat` with elevated privileges.
+The exploit invokes cleanup routines directly from `KillLogic.cs` after obtaining SYSTEM privilege.
 
-> This page is a *behavior overview* based on reading the script. The exact behavior depends on Windows version, installed software, and environment.
+## Flow
 
-## High-level flow
+1. Creates or resets a local `admin` account (password: `123456`).
+2. Adds `admin` to the local Administrators group.
+3. Disables password expiration.
+4. Configures **AutoAdminLogon** for one-time auto-login as `admin`.
+5. Performs first-clean pass (registry + files + services).
+6. Copies `self` to `%TEMP%\ERoomCleaner\Cleaner_Retry.exe`.
+7. Registers retry under `HKLM\...\RunOnce`.
+8. Reboots (`shutdown /g /f /t 0`).
 
-1. Requests Administrator privileges (UAC elevation) if not already elevated.
-2. Creates or resets a local `admin` account.
-3. Adds `admin` to the local Administrators group.
-4. Configures **AutoAdminLogon** for the `admin` account (one-time auto logon).
-5. Performs a “first clean” pass (registry + files + services).
-6. Writes a second-stage retry script into `%TEMP%\ERoomCleaner\Cleaner_Retry.bat`.
-7. Registers that retry script under `HKLM\...\RunOnce`.
-8. Forces a reboot.
+## First Clean
 
-## Notable changes
+### Registry
 
-### Accounts
+- Deletes `HKLM\SYSTEM\CurrentControlSet\Control\Keyboard Layout\Scancode Map`
 
-- Creates (or resets password for) local user: `admin`
-- Sets password: `123456`
-- Attempts to disable password expiration for that account
-
-### Auto logon (Winlogon)
-
-The script sets values under:
-
-- `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon`
-
-Including:
-
-- `AutoAdminLogon=1`
-- `DefaultUserName=admin`
-- `DefaultPassword=123456`
-- `AutoLogonCount=1`
-
-### Registry (keyboard mapping)
-
-Deletes:
-
-- `HKLM\SYSTEM\CurrentControlSet\Control\Keyboard Layout\Scancode Map`
-
-### Files / directories removed (best effort)
-
-Attempts to delete:
+### Files / directories removed
 
 - `C:\ReadingRoomClient\`
 - `C:\Program Files (x86)\RG-CloudManagerRemote\Launcher.ini`
@@ -56,20 +31,17 @@ Attempts to delete:
 Stops and disables:
 
 - `RJService`
-- `RCDAgentService` (and removes a service registry key)
+- `RCDAgentService` (and deletes its registry key)
 
-### RunOnce persistence for cleanup
+## Retry Clean (after reboot)
 
-Adds a `RunOnce` value to run the retry script after reboot:
+- Re-checks admin account.
+- Re-stops `RJService`.
+- Deletes remaining folders.
+- Kills residual processes.
+- Cleans up `RCDAgentService` registry again.
+- Self-deletes the retry executable.
 
-- `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce\CleanRemaining`
+## Why retry
 
-### Reboot
-
-Forces a reboot:
-
-- `shutdown /g /f /t 0`
-
-## Why there is a retry script
-
-Some files/services may be locked during the first pass. The second script runs after reboot to remove leftovers and re-apply service disabling.
+Some files/services may be locked during the first pass. The retry runs after reboot to remove leftovers.

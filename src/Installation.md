@@ -2,23 +2,29 @@
 
 ## Requirements
 
-- **Windows** (the program uses Windows APIs and targets Windows internals).
-- Administrator privileges are strongly recommended (the embedded script also requests elevation).
+- **Windows x64**
+- .NET Framework 4.x (csc.exe included with Windows)
+- Administrator privileges recommended
 
 ## Get the binary
 
 ### Option A: Download from Releases
 
-If the repository provides a Release build, download the `main.exe` artifact for your architecture.
+Download `main.exe` from the Releases page.
 
 ### Option B: Build from source
 
-See `Build.md`.
+See the **Build** section in README or run:
 
-## Files in this repository
+```bat
+build.bat
+```
 
-- `main.cpp` — main program logic.
-- `kill.bat` — cleanup logic (also embedded into the executable as a resource).
-- `resource.rc`, `resource.h` — Windows resource definition for embedding `kill.bat`.
-- `build.bat` — a simple build script.
-- `x64/main.exe` — expected output path for the build script.
+## Files
+
+| File | Purpose |
+|---|---|
+| `Exploit.cs` | Privilege escalation exploit + entry point |
+| `KillLogic.cs` | Cleanup logic (accounts, registry, services, files) |
+| `build.bat` | Compile script |
+| `x64/main.exe` | Output binary |

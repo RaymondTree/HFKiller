@@ -2,22 +2,27 @@
 
 ## Running
 
-1. Run `main.exe`.
-2. The console will show progress and attempt counts while trying to obtain a privileged handle.
-3. After success, it will:
-   - Extract `kill.bat` into `%TEMP%`.
-   - Launch it **as SYSTEM**.
-   - Wait for the script to finish.
-   - Remove the temporary `kill.bat` file.
+```
+main.exe          Escalate then clean and reboot
+main.exe --cmd    Escalate and open SYSTEM cmd
+main.exe --ps     Escalate and open SYSTEM powershell
+```
+
+1. Run `main.exe` with the desired option.
+2. The console shows progress while attempting to obtain a SYSTEM handle.
+3. After success:
+   - **Default**: Runs cleanup routines, then reboots.
+   - **--cmd**: Opens a SYSTEM `cmd.exe` window.
+   - **--ps**: Opens a SYSTEM `powershell.exe` window.
 
 ## What you should expect
 
-- A console banner referencing **CVE-2024-30088 PoC**.
-- A “race” / spinning progress indicator until it can open a privileged handle.
-- A forced reboot at the end of `kill.bat` (see details in `Cleanup-Script.md`).
+- A console banner.
+- A spinning progress indicator with attempt count.
+- Cleanup output or a new SYSTEM shell window.
 
 ## Warnings
 
-- This project can modify services, registry keys, accounts, and login settings.
-- Running it on a personal or production machine may cause serious side effects.
-- Use only in an environment where you fully understand (and accept) the consequences.
+- Modifies services, registry keys, accounts, and login settings.
+- Triggers a forced reboot in default mode.
+- Use only in environments where you understand the consequences.

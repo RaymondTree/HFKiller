@@ -2,33 +2,36 @@
 
 Welcome to the **HFKiller** wiki.
 
-> **Disclaimer / Legal**: This project is provided for **educational and communication purposes only**. Do not use it for illegal activities. Use at your own risk.
+> **Disclaimer**: This project is provided for **educational purposes only**. Do not use it for illegal activities. Use at your own risk.
 
 ## What it does
 
 HFKiller is a Windows utility that:
 
-- Uses a local privilege-escalation proof-of-concept (PoC) flow to obtain a privileged context.
-- Launches an embedded cleanup script (`kill.bat`) with **SYSTEM** privileges.
-- Attempts to remove/disable components commonly found in the Huahua / “electronic reading room management system” environment (reading-room client, remote management tools, keyboard locks, background services, etc.).
+- Escalates to SYSTEM privilege on unpatched systems.
+- Removes/disables the Huafu reading room management system components (client, remote management, keyboard locks, background services).
+- Creates a local admin account with auto-login.
 
 ## Quick start
 
-1. Download or build `main.exe`.
-2. Run `main.exe`.
-3. The program will extract `kill.bat` into your `%TEMP%` directory, run it as **SYSTEM**, then delete the temporary batch file.
+```
+main.exe          Escalate then clean and reboot
+main.exe --cmd    Escalate and open SYSTEM cmd
+main.exe --ps     Escalate and open SYSTEM powershell
+```
 
-See:
+## Code overview
 
-- **Installation**: `Installation.md`
-- **Usage**: `Usage.md`
-- **What the cleanup script changes**: `Cleanup-Script.md`
+| File | Purpose |
+|---|---|
+| `Exploit.cs` | Privilege escalation exploit + entry point |
+| `KillLogic.cs` | SYSTEM cleanup logic (accounts, services, registry, files) |
+| `build.bat` | Compiles both files into `x64\main.exe` |
 
 ## Pages
 
 - Installation
 - Usage
-- Build
 - Cleanup Script
 - Security Notes
 - Troubleshooting
