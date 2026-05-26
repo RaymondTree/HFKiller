@@ -103,7 +103,7 @@ static class KillLogic
         Log("重启后将自动进行第二次清理OwO"); Log("");
         Log("Github关注Zxi2233谢谢喵！");
 
-        if (!CountdownReboot(10))
+        if (!CountdownReboot(3))
             return;
     }
 
@@ -117,22 +117,24 @@ static class KillLogic
         };
 
         Console.WriteLine();
-        int barWidth = 50;
-        for (int i = seconds; i >= 0; i--)
+        int barWidth = 30;
+        int totalSteps = seconds * 10;
+        for (int step = 0; step <= totalSteps; step++)
         {
             if (cancelled)
             {
                 Console.WriteLine("\n");
+                RunCmd("shutdown", "/a");
                 Log("已取消！按任意键退出...");
                 Console.ReadKey(true);
                 return false;
             }
 
-            int filled = (seconds - i) * barWidth / seconds;
-            int pct = (seconds - i) * 100 / seconds;
-            string bar = new string('█', filled) + new string('░', barWidth - filled);
-            Console.Write("\r  [{0}] {1,3}%  {2,2}s  Ctrl+C to cancel  ", bar, pct, i);
-            Thread.Sleep(1000);
+            int filled = step * barWidth / totalSteps;
+            double remain = (totalSteps - step) * 0.1;
+            string bar = "[" + new string('|', filled) + new string(' ', barWidth - filled) + "]";
+            Console.Write("\r  {0} {1,4:F1}s  Ctrl+C to cancel  ", bar, remain);
+            Thread.Sleep(100);
         }
 
         Console.WriteLine("\n");
