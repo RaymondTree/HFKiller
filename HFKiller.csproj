@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>HFkiller_full</AssemblyName>
+    <RootNamespace>HFKiller</RootNamespace>
+    <DebugType>portable</DebugType>
+    <DebugSymbols>true</DebugSymbols>
+
+    <!-- 发布为单文件 -->
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <!-- 用 link 模式而非 full 裁剪：full 会裁掉 System.Collections.NonGeneric
+         等程序集，导致 Process.MainModule 在运行时抛 FileNotFoundException。
+         link 只移除未引用的代码，保留所有程序集引用，更安全。 -->
+    <PublishTrimmed>true</PublishTrimmed>
+    <TrimMode>link</TrimMode>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+
+    <!-- 程序集信息 -->
+    <Version>2.0.0</Version>
+    <Authors>RaymondTree;Zxi2233;Harry20120330</Authors>
+    <Description>HFkiller_full - Privilege Escalation Tool (full mode)</Description>
+  </PropertyGroup>
+
+  <!-- 排除旧的构建产物和文档 -->
+  <ItemGroup>
+    <None Remove="x64\**" />
+    <Compile Remove="x64\**" />
+  </ItemGroup>
+
+</Project>
