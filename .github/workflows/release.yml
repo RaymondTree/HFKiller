@@ -83,10 +83,10 @@ jobs:
         run: |
           $ver = "${{ github.event.inputs.version }}"
           $zipName = "HFkiller_full_$ver.zip"
-          gh release create "$ver" \
-            --title "HFkiller_full $ver" \
-            --generate-notes \
-            --target main \
-            "$zipName" \
-            "HFkiller_full_CF_upload.zip" \
+          gh release create $ver `
+            --title "HFkiller_full $ver" `
+            --generate-notes `
+            --target main `
+            $zipName `
+            "HFkiller_full_CF_upload.zip" `
             --repo "${{ github.repository }}"
