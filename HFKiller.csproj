@@ -30,6 +30,9 @@
   <ItemGroup>
     <None Remove="x64\**" />
     <Compile Remove="x64\**" />
+    <!-- SaveMode 系列是旧版 .NET Framework 参考实现，含第二个 Main，不参与主构建 -->
+    <Compile Remove="SaveModeExploit.cs" />
+    <Compile Remove="SaveModeKillLogic.cs" />
   </ItemGroup>
 
 </Project>
