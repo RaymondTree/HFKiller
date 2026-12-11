@@ -14,6 +14,8 @@ permissions:
 jobs:
   build:
     runs-on: windows-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
 
@@ -83,6 +85,9 @@ jobs:
         run: |
           $ver = "${{ github.event.inputs.version }}"
           $zipName = "HFkiller_full_$ver.zip"
+          if (gh release view $ver 2>&1 | Out-String) {
+            gh release delete $ver --cleanup-tag --yes
+          }
           gh release create $ver `
             --title "HFkiller_full $ver" `
             --generate-notes `
