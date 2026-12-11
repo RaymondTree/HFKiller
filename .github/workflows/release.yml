@@ -1,0 +1,92 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version tag, e.g. v0.1.0"
+        required: true
+        default: "v0.1.0"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+
+      - name: dotnet publish
+        run: dotnet publish HFKiller.csproj -c Release -r win-x64 --self-contained true /p:PublishSingleFile=true /p:PublishTrimmed=true -o build\
+        shell: pwsh
+
+      - name: Stage package
+        shell: pwsh
+        run: |
+          $ver = "${{ github.event.inputs.version }}"
+          $name = "HFkiller_full_$ver"
+          $stage = "staging\HFkiller_full"
+          if (Test-Path "staging") { Remove-Item -LiteralPath "staging" -Recurse -Force }
+          New-Item -ItemType Directory -Path $stage -Force | Out-Null
+          Copy-Item "build\HFkiller_full.exe" "$stage\HFkiller_full.exe"
+          if (Test-Path "build\HFkiller_full.pdb") { Copy-Item "build\HFkiller_full.pdb" "$stage\HFkiller_full.pdb" }
+          Copy-Item "full.bat" "$stage\full.bat"
+          # flatten ps.zip: its inner ps\ folder contents go to staging root
+          Expand-Archive -Path "ps.zip" -DestinationPath "staging\ps_x" -Force
+          if (-not (Test-Path "staging\ps_x\ps")) { throw "ps.zip did not contain a ps folder" }
+          Copy-Item -Path "staging\ps_x\ps\*" -Destination "$stage\" -Recurse -Force
+          Remove-Item "staging\ps_x" -Recurse -Force
+          if (-not (Test-Path "$stage\powershell1.exe")) { throw "powershell1.exe not found in staging root" }
+
+      - name: Zip user download
+        shell: pwsh
+        run: |
+          $ver = "${{ github.event.inputs.version }}"
+          Compress-Archive -Path "staging\HFkiller_full" -DestinationPath "HFkiller_full_$ver.zip" -Force
+
+      - name: Assemble web folder
+        shell: pwsh
+        run: |
+          $ver = "${{ github.event.inputs.version }}"
+          $zipName = "HFkiller_full_$ver.zip"
+          if (Test-Path "web") { Remove-Item -LiteralPath "web" -Recurse -Force }
+          New-Item -ItemType Directory -Path "web" -Force | Out-Null
+          Copy-Item "$zipName" "web\$zipName"
+          # inject version into index.html placeholders
+          $html = Get-Content -Raw "index.html"
+          $html = $html.Replace("__VERSION__", $ver).Replace("__ZIP__", $zipName)
+          [System.IO.File]::WriteAllText("web\index.html", $html, [System.Text.Encoding]::UTF8)
+          if ($html -match "__VERSION__|__ZIP__") { throw "placeholder not injected" }
+          if (-not (Test-Path "web\$zipName")) { throw "versioned zip missing in web\" }
+
+      - name: Zip CF upload package
+        shell: pwsh
+        run: |
+          Compress-Archive -Path "web" -DestinationPath "HFkiller_full_CF_upload.zip" -Force
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HFkiller_full_${{ github.event.inputs.version }}
+          path: |
+            HFkiller_full_${{ github.event.inputs.version }}.zip
+            HFkiller_full_CF_upload.zip
+            web/
+
+      - name: Create release
+        if: github.ref == 'refs/heads/main'
+        shell: pwsh
+        run: |
+          $ver = "${{ github.event.inputs.version }}"
+          $zipName = "HFkiller_full_$ver.zip"
+          gh release create "$ver" \
+            --title "HFkiller_full $ver" \
+            --generate-notes \
+            --target main \
+            "$zipName" \
+            "HFkiller_full_CF_upload.zip" \
+            --repo "${{ github.repository }}"
